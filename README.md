@@ -55,3 +55,27 @@ Discover** and enable *Tablo Tuner*.
 - It does not enable Dispatcharr's own `auto_channel_sync`; channels it creates
   are flagged `auto_created_by` this account, so switching that on later adopts
   them instead of duplicating.
+
+## Captioned channels
+
+Burned-in captions (`-CC` channels) are provisioned by
+`provision_cc_channels.py` rather than by a plugin action, because they are not
+part of the plain lineup:
+
+```bash
+docker cp provision_cc_channels.py dispatcharr:/tmp/p.py
+docker exec dispatcharr sh -c 'cat /tmp/p.py | python manage.py shell'
+```
+
+It restores the plain account to `…/playlist.m3u`, creates/refreshes the M3U
+account `Tablo OTA (CC)` on `…/playlist.m3u?cc=1`, and makes one channel per
+captioned stream numbered 100 + dial (`102.1`, `104.1`, …) on the Proxy profile.
+
+The captioned playlist entries publish `tvg-id="<CALL>-CC"` on purpose:
+Dispatcharr keys a Stream on `tvg_id` alone, so a variant sharing the plain call
+sign is ingested as an *update* to the plain stream — the plain channels then
+start serving re-encoded captioned video. Channels keep the plain call sign in
+`tvg_id` so the existing XMLTV entry still maps.
+
+Re-run the script after a Tablo rescan. `setup`/`resync` only manage the plain
+`Tablo OTA` account.
