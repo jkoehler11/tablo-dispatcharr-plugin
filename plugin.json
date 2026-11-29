@@ -1,6 +1,6 @@
 {
   "name": "Tablo Tuner",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Connect Dispatcharr to a tablo-bridge playlist: creates the M3U account, the XMLTV source, one channel per stream with the Proxy profile, and the EPG mapping, and re-syncs them when the Tablo's lineup changes.",
   "author": "jkoehler11",
   "license": "MIT",
