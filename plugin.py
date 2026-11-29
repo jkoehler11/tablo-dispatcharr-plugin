@@ -47,7 +47,7 @@ def _parse_m3u(text):
 
 class Plugin:
     name = "Tablo Tuner"
-    version = "0.1.0"
+    version = "0.1.2"
     description = (
         "Point Dispatcharr at a tablo-bridge playlist and keep the M3U account, "
         "EPG source, channels and EPG mapping in step with the Tablo's lineup."
